@@ -4,7 +4,7 @@
 
 本仓库通过 Git submodule 组合两个独立项目：
 
-Oracle AMD-2 上的独立测试部署使用 `https://approve.zhaojianing.com`。管理员可登录后从“发起测试”页面预览、提交，再在实例时间轴复制审批链接；[部署说明](https://github.com/touchandgo0919/approve-backend/blob/main/deploy/README.md)记录服务器目录、证书和回滚方式。
+Oracle AMD-2 上的独立测试部署使用 `https://approve.zhaojianing.com`。管理员登录后可在 `/admin/templates` 配置流程节点，从“发起测试”页面预览、提交，再在实例时间轴复制审批链接；[部署说明](https://github.com/touchandgo0919/approve-backend/blob/main/deploy/README.md)记录服务器目录、证书和回滚方式。
 
 | 目录 | 仓库 | 内容 |
 | --- | --- | --- |
