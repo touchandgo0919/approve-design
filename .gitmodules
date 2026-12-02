@@ -1,0 +1,6 @@
+[submodule "approve-backend"]
+	path = approve-backend
+	url = https://github.com/touchandgo0919/approve-backend.git
+[submodule "approve-frontend"]
+	path = approve-frontend
+	url = https://github.com/touchandgo0919/approve-frontend.git
