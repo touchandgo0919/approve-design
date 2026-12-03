@@ -5,6 +5,7 @@
 本仓库通过 Git submodule 组合两个独立项目：
 
 Oracle AMD-2 上的独立测试部署使用 `https://approve.zhaojianing.com`。`/approval/list` 是分类审批列表；管理员可在 `/admin/templates`、`/admin/users`、`/admin/roles` 配置表单、流程和审批人目录。从“发起审批”页面填写、预览和提交，再在实例时间轴复制审批链接；[部署说明](https://github.com/touchandgo0919/approve-backend/blob/main/deploy/README.md)记录服务器目录、证书和回滚方式。
+可选钉钉网页登录使用独立 HTML 跳转页和回调页。钉钉应用配置、用户绑定与安全流程见[后端说明](https://github.com/touchandgo0919/approve-backend#钉钉网页登录)。
 
 | 目录 | 仓库 | 内容 |
 | --- | --- | --- |
@@ -22,7 +23,7 @@ cd approve-design
 
 ## 本地运行
 
-1. 在 PostgreSQL 数据库依次执行 [`001_approval.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/001_approval.sql)、[`002_form_design.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/002_form_design.sql) 和 [`003_directory_and_node_forms.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/003_directory_and_node_forms.sql)。
+1. 在 PostgreSQL 数据库依次执行 [`001_approval.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/001_approval.sql)、[`002_form_design.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/002_form_design.sql)、[`003_directory_and_node_forms.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/003_directory_and_node_forms.sql) 和 [`004_dingtalk_identity.sql`](https://github.com/touchandgo0919/approve-backend/blob/main/migrations/004_dingtalk_identity.sql)。
 2. 设置 `DATABASE_URL`、长度至少 32 字节的 `APP_AUTH_SECRET`，以及前端的 `PUBLIC_BASE_URL`，然后运行 `cd approve-backend && go run ./cmd/server`。
 3. 另开终端运行 `cd approve-frontend && npm ci && npm run dev`，打开 `http://localhost:5173`。开发服务器将 `/api` 转发到 `http://localhost:8080`。
 
